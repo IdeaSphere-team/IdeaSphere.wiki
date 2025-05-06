@@ -1,6 +1,6 @@
-## 在Ubuntu 24最新版上安装并使用IdeaSphere
+# Ubuntu 24最新版上安装并使用IdeaSphere
 
-### 安装Python3.13和pip
+## 安装Python3.13和pip
 执行以下命令，添加Python 3.13的PPA仓库并安装Python 3.13：
 ```bash
 sudo add-apt-repository ppa:deadsnakes/ppa
@@ -12,14 +12,14 @@ sudo apt install python3.13
 sudo apt install python3-pip
 ```
 
-### 安装nginx
+## 安装nginx
 执行以下命令，安装nginx：
 ```bash
 sudo apt update
 sudo apt install nginx
 ```
 
-### 配置并重启nginx
+## 配置并重启nginx
 以下是推荐的nginx配置内容，将以下内容保存到`/etc/nginx/sites-available/ideasphere`：
 ```nginx
 server {
@@ -41,14 +41,14 @@ sudo ln -s /etc/nginx/sites-available/ideasphere /etc/nginx/sites-enabled/
 sudo systemctl restart nginx
 ```
 
-### 创建并使用python虚拟环境
+## 创建并使用python虚拟环境
 执行以下命令，创建并激活Python虚拟环境：
 ```bash
 python3.13 -m venv myenv
 source myenv/bin/activate
 ```
 
-### pip安装依赖
+## pip安装依赖
 执行以下命令，拉取IdeaSphere源代码并安装依赖：
 ```bash
 git clone https://github.com/IdeaSphere-team/IdeaSphere.git
@@ -56,7 +56,7 @@ cd IdeaSphere
 pip install -r requirements.txt
 ```
 
-### 启动ideasphere
+## 启动ideasphere
 执行以下命令，启动IdeaSphere：
 ```bash
 python app.py
@@ -66,7 +66,7 @@ python app.py
 nohup python app.py &
 ```
 
-### 关闭IdeaSphere
+## 关闭IdeaSphere
 
 如果你是通过终端直接启动IdeaSphere（如使用`python app.py`命令），关闭程序的方法取决于你如何启动它。以下是一些常见的情况：
 
