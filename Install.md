@@ -66,7 +66,7 @@ python app.py
 nohup python app.py &
 ```
 
-### 关闭IdeaSphere程序
+### 关闭IdeaSphere
 
 如果你是通过终端直接启动IdeaSphere（如使用`python app.py`命令），关闭程序的方法取决于你如何启动它。以下是一些常见的情况：
 
