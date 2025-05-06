@@ -144,22 +144,20 @@ nohup python app.py &
   2. 打开 conf 文件夹下的 nginx.conf 文件，使用文本编辑器（如记事本）进行编辑。
   3. 推荐的 Nginx 配置内容如下（以反代 IdeaSphere 运行在本地 5000 端口为例）：
 
-     * ```
-           server {
-               listen       80;
-               server_name  localhost;  # 可根据实际需求修改为您的域名或服务器 IP
+```nginx
+server {
+    listen 80;
+    server_name your_server_ip; # 可根据实际需求修改为您的域名或服务器 IP
 
-               location / {
-                   proxy_pass         http://127.0.0.1:5000;
-                   proxy_set_header   Host             $host;
-                   proxy_set_header   X-Real-IP        $remote_addr;
-                   proxy_set_header   X-Forwarded-For  $proxy_add_x_forwarded_for;
-                   proxy_set_header   X-Forwarded-Proto $scheme;
-               }
-           }
-       }
-
-       ```
+    location / {
+        proxy_pass http://127.0.0.1:5000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
 
   4. 保存修改后的 nginx.conf 文件。
   5. 打开命令提示符，进入 Nginx 安装目录下的 bin 文件夹，输入命令：`nginx -s reload` 重启 Nginx，使新的配置生效。现在，通过访问服务器的 IP 或域名（如果配置了域名解析），就可以由 Nginx 转发请求到本地运行的 IdeaSphere 论坛服务了。
