@@ -20,10 +20,7 @@ IdeaSphere 是一个基于 Python3 和 Flask 构建的开源社交平台，旨�
 
 ### 安装步骤
 
-  1. 克隆仓库：`git clone https://github.com/IdeaSphere-team/IdeaSphere.git`
-  2. 安装依赖：`cd IdeaSphere && pip install -r requirements.txt`
-  3. 配置文件：复制并修改 `config-example.yml` 为 `config.yml`，根据注释进行个性化设置。
-  4. 运行应用：`python app.py`
+详见 [inatall](https://github.com/IdeaSphere-team/IdeaSphere/wiki/Install)
 
 ## 贡献指南
 
