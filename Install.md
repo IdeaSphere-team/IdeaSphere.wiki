@@ -66,4 +66,29 @@ python app.py
 nohup python app.py &
 ```
 
-以上就是在Ubuntu 24最新版上安装并使用IdeaSphere论坛程序的教程。
+### 关闭IdeaSphere程序
+
+如果你是通过终端直接启动IdeaSphere（如使用`python app.py`命令），关闭程序的方法取决于你如何启动它。以下是一些常见的情况：
+
+- **在前台运行**：如果IdeaSphere正在终端的前台运行，你可以通过按下`Ctrl + C`来中断并停止程序。
+
+- **在后台运行（使用`&`）**：如果IdeaSphere是在后台启动的（例如使用`python app.py &`），你可以通过以下步骤关闭它：
+  1. 查找IdeaSphere进程：
+     ```bash
+     ps aux | grep app.py
+     ```
+     这将显示与`app.py`相关的进程信息，包括进程ID（PID）。
+
+  2. 杀死进程：
+     使用查到的PID来杀死进程。例如，如果PID是1234，你可以运行：
+     ```bash
+     kill 1234
+     ```
+
+- **使用`nohup`或`screen`/`tmux`**：如果使用了`nohup`或在`screen`/`tmux`会话中运行IdeaSphere，你可以先找到对应的进程，然后用`kill`命令关闭它，或者如果使用`screen`/`tmux`，可以重新附加上会话，然后在会话内使用`Ctrl + C`来停止程序。
+
+- **使用进程管理工具**：如果你使用了如`systemd`等进程管理工具来管理IdeaSphere服务，你可以使用相应的命令来停止服务，例如：
+   ```bash
+   sudo systemctl stop ideasphere
+   ```
+   （前提是已经为IdeaSphere创建了相应的`systemd`服务文件并启用了服务。）
