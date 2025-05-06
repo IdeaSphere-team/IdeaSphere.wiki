@@ -93,7 +93,7 @@ nohup python app.py &
    ```
    （前提是已经为IdeaSphere创建了相应的`systemd`服务文件并启用了服务。）
 
-# Windows 系统安装 IdeaSphere 论坛程序教程
+# Windows 系统安装并使用 IdeaSphere
 
 ## 一、安装 Python 3.13
 
